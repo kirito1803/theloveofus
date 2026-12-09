@@ -1,0 +1,60 @@
+{
+  "$schema": "./app.config.schema.json",
+  "receipt": {
+    "image": { "max_long_edge_px": 1280, "format": "webp", "quality": 0.8 },
+    "buffer": {
+      "keep_original_minutes": 60,
+      "delete_after_confirm": true,
+      "storage_prefix": "tmp/receipts/",
+      "safety_net_ttl_days": 1
+    },
+    "extraction": {
+      "require_confirm": true,
+      "dedupe_by": "telegram_file_unique_id",
+      "text_parse_first": true
+    }
+  },
+  "diary": {
+    "photo": { "max_long_edge_px": 1600, "format": "webp", "quality": 0.82, "thumb_px": 400 },
+    "ai_expand": { "max_words": 120, "keep_original": true },
+    "stock_photo": { "enabled": true, "providers": ["unsplash", "pexels"] }
+  },
+  "finance": {
+    "currency": "VND",
+    "month_start_day": 1,
+    "upcoming_bill_window_days": 30,
+    "stats_default_range_months": 6
+  },
+  "calendar": {
+    "reminders": [
+      { "before_minutes": 1440 },
+      { "before_minutes": 60 }
+    ]
+  },
+  "counting": {
+    "day_milestones": [100, 200, 300, 365, 500, 730, 1000, 1500, 2000],
+    "year_anniversaries": true
+  },
+  "chat": {
+    "poll_interval_sec": 10,
+    "effects": ["hearts", "confetti", "shake"],
+    "notify_include_text": false
+  },
+  "pet": {
+    "event_ttl_hours": 48,
+    "interactions": ["kiss", "hug", "feed", "play"]
+  },
+  "map": {
+    "round_to_km": 1,
+    "min_update_interval_min": 30
+  },
+  "backup": {
+    "schedule": "monthly",
+    "target": "drive",
+    "formats": ["csv", "json"],
+    "collections": ["accounts", "funds", "bills", "transactions", "monthly_summaries"]
+  },
+  "notifications": {
+    "channel": "telegram"
+  }
+}

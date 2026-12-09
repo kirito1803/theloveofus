@@ -1,0 +1,20 @@
+{
+  "display_name": "",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "locale": "vi-VN",
+  "telegram_chat_id": null,
+  "theme": "system",
+  "notifications": {
+    "chat": true,
+    "pet": true,
+    "calendar_reminders": true,
+    "bill_due": true
+  },
+  "finance": {
+    "default_account_id": null,
+    "default_category": "other"
+  },
+  "privacy": {
+    "share_distance": true
+  }
+}

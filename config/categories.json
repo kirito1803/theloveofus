@@ -1,0 +1,22 @@
+{
+  "expense": [
+    { "id": "food", "label": "Ăn uống", "icon": "🍜" },
+    { "id": "coffee", "label": "Cà phê, trà", "icon": "☕" },
+    { "id": "groceries", "label": "Đi chợ, siêu thị", "icon": "🛒" },
+    { "id": "transport", "label": "Di chuyển", "icon": "🛵" },
+    { "id": "home", "label": "Nhà cửa", "icon": "🏠" },
+    { "id": "utilities", "label": "Điện, nước, internet", "icon": "💡" },
+    { "id": "date", "label": "Hẹn hò", "icon": "💞" },
+    { "id": "shopping", "label": "Mua sắm", "icon": "🛍️" },
+    { "id": "health", "label": "Sức khỏe", "icon": "💊" },
+    { "id": "entertainment", "label": "Giải trí", "icon": "🎬" },
+    { "id": "gift", "label": "Quà tặng", "icon": "🎁" },
+    { "id": "other", "label": "Khác", "icon": "📦" }
+  ],
+  "income": [
+    { "id": "salary", "label": "Lương", "icon": "💼" },
+    { "id": "side", "label": "Thu nhập thêm", "icon": "✨" },
+    { "id": "gift_in", "label": "Được tặng", "icon": "🎀" },
+    { "id": "other_in", "label": "Khác", "icon": "📥" }
+  ]
+}

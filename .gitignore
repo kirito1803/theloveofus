@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.log
+.DS_Store
+
+# output của script trong trace/ có thể chứa dữ liệu cá nhân
+trace/**/out/
+*.csv
+*.sqlite
+service-account*.json

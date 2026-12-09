@@ -1,0 +1,161 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TheLoveOfUs app config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["receipt", "diary", "finance", "calendar", "counting", "chat", "pet", "map", "backup", "notifications"],
+  "definitions": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_long_edge_px", "format", "quality"],
+      "properties": {
+        "max_long_edge_px": { "type": "integer", "minimum": 320, "maximum": 4096, "description": "Cạnh dài tối đa sau khi resize (px)" },
+        "format": { "type": "string", "enum": ["webp", "jpeg"] },
+        "quality": { "type": "number", "minimum": 0.3, "maximum": 1, "description": "Chất lượng nén 0.3-1" },
+        "thumb_px": { "type": "integer", "minimum": 64, "maximum": 1024, "description": "Cạnh dài của thumbnail (px)" }
+      }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "buffer", "extraction"],
+      "properties": {
+        "image": { "$ref": "#/definitions/image" },
+        "buffer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["keep_original_minutes", "delete_after_confirm", "storage_prefix", "safety_net_ttl_days"],
+          "properties": {
+            "keep_original_minutes": { "type": "integer", "minimum": 0, "maximum": 1440, "description": "Số phút giữ ảnh gốc tạm trong R2. 0 = không giữ" },
+            "delete_after_confirm": { "type": "boolean", "description": "Xóa ảnh buffer ngay khi bấm Lưu hoặc Bỏ" },
+            "storage_prefix": { "type": "string", "pattern": "^[a-z0-9_\\-/]+/$", "description": "Prefix trong R2 cho ảnh buffer" },
+            "safety_net_ttl_days": { "type": "integer", "minimum": 1, "maximum": 30, "description": "Lifecycle rule của R2 (theo ngày) làm lưới an toàn" }
+          }
+        },
+        "extraction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["require_confirm", "dedupe_by", "text_parse_first"],
+          "properties": {
+            "require_confirm": { "type": "boolean", "description": "Bắt buộc bước xác nhận trước khi ghi giao dịch" },
+            "dedupe_by": { "type": "string", "enum": ["telegram_file_unique_id", "image_hash"] },
+            "text_parse_first": { "type": "boolean", "description": "Thử parse text bằng quy tắc trước khi gọi AI" }
+          }
+        }
+      }
+    },
+    "diary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["photo", "ai_expand", "stock_photo"],
+      "properties": {
+        "photo": { "$ref": "#/definitions/image" },
+        "ai_expand": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_words", "keep_original"],
+          "properties": {
+            "max_words": { "type": "integer", "minimum": 20, "maximum": 600 },
+            "keep_original": { "type": "boolean" }
+          }
+        },
+        "stock_photo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "providers"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "providers": { "type": "array", "items": { "type": "string", "enum": ["unsplash", "pexels"] }, "uniqueItems": true }
+          }
+        }
+      }
+    },
+    "finance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "month_start_day", "upcoming_bill_window_days", "stats_default_range_months"],
+      "properties": {
+        "currency": { "type": "string", "enum": ["VND"], "description": "Tiền lưu bằng số nguyên VND" },
+        "month_start_day": { "type": "integer", "minimum": 1, "maximum": 28, "description": "Ngày bắt đầu tháng tài chính" },
+        "upcoming_bill_window_days": { "type": "integer", "minimum": 1, "maximum": 120 },
+        "stats_default_range_months": { "type": "integer", "minimum": 1, "maximum": 24 }
+      }
+    },
+    "calendar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reminders"],
+      "properties": {
+        "reminders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["before_minutes"],
+            "properties": { "before_minutes": { "type": "integer", "minimum": 1, "maximum": 43200 } }
+          }
+        }
+      }
+    },
+    "counting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["day_milestones", "year_anniversaries"],
+      "properties": {
+        "day_milestones": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "uniqueItems": true },
+        "year_anniversaries": { "type": "boolean" }
+      }
+    },
+    "chat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["poll_interval_sec", "effects", "notify_include_text"],
+      "properties": {
+        "poll_interval_sec": { "type": "integer", "minimum": 3, "maximum": 120, "description": "Chỉ dùng nếu không dùng listener realtime" },
+        "effects": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "notify_include_text": { "type": "boolean", "description": "Có đưa nội dung tin vào thông báo Telegram hay không" }
+      }
+    },
+    "pet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_ttl_hours", "interactions"],
+      "properties": {
+        "event_ttl_hours": { "type": "integer", "minimum": 1, "maximum": 720 },
+        "interactions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["round_to_km", "min_update_interval_min"],
+      "properties": {
+        "round_to_km": { "type": "number", "minimum": 0.1, "maximum": 50, "description": "Làm tròn tọa độ theo km trước khi lưu" },
+        "min_update_interval_min": { "type": "integer", "minimum": 1, "maximum": 1440 }
+      }
+    },
+    "backup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schedule", "target", "formats", "collections"],
+      "properties": {
+        "schedule": { "type": "string", "enum": ["weekly", "monthly"] },
+        "target": { "type": "string", "enum": ["drive"] },
+        "formats": { "type": "array", "items": { "type": "string", "enum": ["csv", "json"] }, "uniqueItems": true, "minItems": 1 },
+        "collections": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "minItems": 1 }
+      }
+    },
+    "notifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["channel"],
+      "properties": {
+        "channel": { "type": "string", "enum": ["telegram", "telegram+webpush"] }
+      }
+    }
+  }
+}

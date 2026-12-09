@@ -1,0 +1,10 @@
+{
+  "name": "theloveofus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-config": "node scripts/sync-config.mjs",
+    "dev": "node scripts/sync-config.mjs && npx --yes serve web -l 5173",
+    "test": "node --test"
+  }
+}

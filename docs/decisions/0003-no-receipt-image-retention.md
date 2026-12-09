@@ -7,7 +7,7 @@ Mục đích chính của ảnh hóa đơn là ghi nhận số tiền. Lưu ản
 
 ## Quyết định
 - Chỉ lưu dữ liệu đã trích xuất và được xác nhận (số tiền, merchant, ngày, danh mục, ...).
-- Ảnh đi qua Worker, được resize rồi gửi Claude. Nếu cần chạy lại sau khi bấm **Sửa**, ảnh nằm tạm ở `tmp/receipts/` trong R2 trong `config.receipt.buffer.keep_original_minutes` phút.
+- Ảnh đi qua Worker (chọn phiên bản ảnh Telegram phù hợp, không resize) rồi gửi Claude. Nếu cần chạy lại sau khi bấm **Sửa**, ảnh nằm tạm ở `tmp/receipts/` trong R2 trong `config.receipt.buffer.keep_original_minutes` phút.
 - Xóa ảnh buffer ngay khi bấm Lưu hoặc Bỏ (`delete_after_confirm`). Cron của Worker dọn các ảnh quá hạn; lifecycle rule của R2 (thường tính theo ngày) là lưới an toàn cuối, đặt theo `safety_net_ttl_days`.
 - Lưu `telegram_message_id` và `receipt_hash` trong giao dịch để lần ngược và chống trùng.
 

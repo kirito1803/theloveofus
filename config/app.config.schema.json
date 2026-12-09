@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "required": ["max_long_edge_px", "format", "quality"],
       "properties": {
-        "max_long_edge_px": { "type": "integer", "minimum": 320, "maximum": 4096, "description": "Cạnh dài tối đa sau khi resize (px)" },
+        "max_long_edge_px": { "type": "integer", "minimum": 320, "maximum": 4096, "description": "Cạnh dài tối đa (px). Resize chỉ làm ở client; Worker chọn phiên bản ảnh Telegram phù hợp, không resize" },
         "format": { "type": "string", "enum": ["webp", "jpeg"] },
         "quality": { "type": "number", "minimum": 0.3, "maximum": 1, "description": "Chất lượng nén 0.3-1" },
         "thumb_px": { "type": "integer", "minimum": 64, "maximum": 1024, "description": "Cạnh dài của thumbnail (px)" }

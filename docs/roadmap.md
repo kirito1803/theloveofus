@@ -9,9 +9,11 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong. Cập nhật cu�
 - [ ] Worker khung: CORS, kiểm tra token, đọc config
 - [ ] Bucket R2
 - [ ] Telegram bot nhận tin và kiểm tra whitelist
-- [ ] Khung web: đăng nhập, routing (hash hoặc `404.html` fallback), đọc `config`
+- [x] Khung web: hash routing, đọc `config`, lớp dữ liệu mock/firestore (xem `frontend-contract.md`)
+- [ ] Khung web: đăng nhập (Firebase Auth email/mật khẩu)
 
 ## Phase 1: Finance
+- [~] Lát cắt visual với dữ liệu mock (trang đọc được, chưa có form nhập)
 - [ ] Accounts, funds, bills (nhập tay)
 - [ ] Chia quỹ và chỉ số "tiền thực sự tiêu được"
 - [ ] Giao dịch nhập tay, `monthly_summaries`

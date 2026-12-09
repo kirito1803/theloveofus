@@ -58,7 +58,7 @@ Một web riêng cho hai người, dùng hằng ngày, nhập liệu nhanh qua T
 ## Rủi ro
 
 - Scope creep: tám trang là nhiều, làm từng trang một.
-- Chi phí AI: resize ảnh trước khi gửi, cache kết quả.
+- Chi phí AI: dùng phiên bản ảnh Telegram nhỏ vừa đủ, cache kết quả.
 - Backup: dữ liệu tài chính và kỷ niệm, cần export định kỳ.
 - Lộ secret: chỉ để ở Worker.
 - Firestore tính tiền theo lượt đọc: thống kê dùng document tổng hợp, không quét toàn bộ giao dịch.

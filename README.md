@@ -50,6 +50,16 @@ trace/     nhật ký các script AI/người chạy để thao tác artifact
 4. Tạo bucket R2.
 5. Tạo Telegram bot qua BotFather, đặt webhook trỏ về Worker.
 
+## Chạy web local
+
+```
+npm run dev          # đồng bộ config rồi serve web/ ở http://localhost:5173 (cần Node)
+npm test             # kiểm thử logic và hợp đồng dữ liệu
+```
+
+Không có Node: chạy `Copy-Item config web\config -Recurse -Force` (PowerShell) rồi `python -m http.server 5173 -d web`.
+Hiện web chạy bằng dữ liệu giả (`web/env.js`: `dataSource: "mock"`). Xem [docs/frontend-contract.md](docs/frontend-contract.md).
+
 ## Cấu hình
 
 Tham số kỹ thuật nằm ở [config/app.config.json](config/app.config.json), giải thích ở [config/README.md](config/README.md). Setting riêng từng người nằm ở Firestore `settings/{uid}`, mặc định ở [config/user.defaults.json](config/user.defaults.json).

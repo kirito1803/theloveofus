@@ -35,7 +35,7 @@
 ### Nhập hóa đơn qua Telegram
 1. Người dùng gửi ảnh (hoặc text kiểu `cafe 45k`) cho bot.
 2. Worker kiểm tra user ID nằm trong whitelist, kiểm tra trùng bằng `file_unique_id`.
-3. Ảnh được resize theo `config.receipt.image`, gửi Claude vision, nhận JSON (merchant, total, date, items, category_guess).
+3. Worker chọn phiên bản ảnh Telegram phù hợp (không vượt `config.receipt.image.max_long_edge_px`; không resize trong Worker vì gói free chỉ có 10 ms CPU), gửi Claude vision, nhận JSON (merchant, total, date, items, category_guess).
 4. Bot trả tin kèm nút **Lưu / Sửa / Bỏ**.
 5. Bấm Lưu: Worker ghi `transactions/{id}`, cộng dồn `monthly_summaries/{yyyy-mm}`, xóa ảnh buffer nếu `delete_after_confirm`.
 6. Ảnh không được lưu lâu dài. Bản gốc vẫn còn trong lịch sử chat với bot, lưu `telegram_message_id` để lần ngược.

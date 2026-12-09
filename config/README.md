@@ -12,7 +12,7 @@ Các giá trị mặc định là đề xuất ban đầu, chỉnh theo thực t
 ### `receipt`
 | Tham số | Ý nghĩa |
 |---|---|
-| `image.max_long_edge_px` | Cạnh dài tối đa của ảnh hóa đơn sau resize, trước khi gửi AI (px) |
+| `image.max_long_edge_px` | Từ Telegram: Worker chọn phiên bản ảnh Telegram gần nhất không vượt giá trị này (không resize, vì Worker free chỉ có 10 ms CPU). Từ web: cạnh dài tối đa khi nén ở client (px) |
 | `image.format`, `image.quality` | Định dạng và chất lượng nén |
 | `buffer.keep_original_minutes` | Số phút giữ ảnh gốc tạm trong R2 để chạy lại OCR khi bấm Sửa. `0` = không giữ |
 | `buffer.delete_after_confirm` | Xóa ảnh ngay khi bấm Lưu hoặc Bỏ |

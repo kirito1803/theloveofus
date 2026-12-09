@@ -13,3 +13,6 @@ trace/**/out/
 *.csv
 *.sqlite
 service-account*.json
+
+# web/config/ được sinh bởi scripts/sync-config.mjs từ config/
+web/config/

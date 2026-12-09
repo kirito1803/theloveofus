@@ -1,18 +1,109 @@
+
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>TheLoveOfUs</title>
-  <link rel="stylesheet" href="./src/styles/base.css">
-  <script src="./env.js"></script>
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <meta name="theme-color" content="#F7F4ED">
+
+    <title>TheLoveOfUs</title>
+
+    <link rel="stylesheet" href="./src/styles/base.css">
+    <link rel="stylesheet" href="./src/styles/theme.css">
+
+    <script src="./env.js"></script>
 </head>
+
 <body>
-  <header class="topbar">
-    <strong>TheLoveOfUs</strong>
-    <nav id="nav" aria-label="Điều hướng"></nav>
-  </header>
-  <main id="app" aria-live="polite">Đang tải…</main>
-  <script type="module" src="./src/main.js"></script>
+
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a class="brand" href="#/finance">
+                <span class="brand__name">the love of us.</span>
+                <span class="brand__caption">OUR LITTLE HOME</span>
+            </a>
+
+            <div class="sidebar__section-label">
+                KHÔNG GIAN CHUNG
+            </div>
+
+            <nav id="nav"
+                 class="sidebar__nav"
+                 aria-label="Điều hướng chính">
+            </nav>
+
+            <div class="sidebar__footer">
+
+                <div class="couple-profile">
+
+                    <div class="ui-avatar-group">
+                        <span class="ui-avatar ui-avatar--a">
+                            A
+                        </span>
+                        <span class="ui-avatar ui-avatar--b">
+                            B
+                        </span>
+                    </div>
+
+                    <div class="couple-profile__text">
+                        <strong>Just us two.</strong>
+                        <small>Một góc nhỏ của riêng mình.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- Main workspace -->
+        <div class="workspace">
+
+            <header class="workspace__header">
+
+                <div class="breadcrumb">
+
+                    <span>Our home</span>
+
+                    <span class="breadcrumb__separator">/</span>
+
+                    <span id="page-title"
+                          class="breadcrumb__current">
+                        Đang tải
+                    </span>
+
+                </div>
+
+                <span class="workspace__signature">
+                    Together, every day.
+                </span>
+
+            </header>
+
+            <main id="app"
+                  class="workspace__content"
+                  aria-live="polite"
+                  aria-busy="true">
+
+                <p class="muted">Đang tải…</p>
+
+            </main>
+
+            <footer class="workspace__footer">
+                Made for us, with love.
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+
 </body>
 </html>

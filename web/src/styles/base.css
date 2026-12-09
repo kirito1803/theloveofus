@@ -748,3 +748,153 @@ a {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* =========================================================
+   BRAND IDENTITY — R02
+   Dynamic Everyday Life logo
+   ========================================================= */
+
+.brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 4px;
+    margin-bottom: 38px;
+
+    min-width: 0;
+}
+
+.brand__icon {
+    display: block;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.brand__text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.brand__name {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 500;
+
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.brand__caption {
+    font-size: 8px;
+    font-weight: 500;
+
+    letter-spacing: 1.8px;
+    white-space: nowrap;
+
+    color: var(--text-secondary);
+}
+
+/* Dynamic SVG color mapping */
+
+.brand__outline {
+    stroke: var(--primary);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.brand__ceramic {
+    fill: var(--bg-surface);
+}
+
+.brand__coffee {
+    fill: var(--secondary);
+}
+
+.brand__heart {
+    fill: var(--secondary);
+}
+
+/* Smooth theme transition */
+
+.brand__icon path {
+    transition:
+        fill var(--duration-normal),
+        stroke var(--duration-normal);
+}
+
+.brand__name,
+.brand__caption {
+    transition: color var(--duration-normal);
+}
+
+/* Responsive */
+
+@media (min-width: 721px) and (max-width: 900px) {
+    .brand {
+        gap: 8px;
+    }
+
+    .brand__icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .brand__name {
+        font-size: 16px;
+    }
+
+    .brand__caption {
+        font-size: 7px;
+        letter-spacing: 1.2px;
+    }
+}
+
+@media (max-width: 720px) {
+    .brand {
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .brand__icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .brand__name {
+        font-size: 23px;
+    }
+
+    .brand__caption {
+        font-size: 8px;
+    }
+}
+
+/* Reserved exclusively for unread notifications */
+
+.nav-link__notification {
+    display: block;
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--secondary);
+}

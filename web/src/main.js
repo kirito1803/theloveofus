@@ -115,19 +115,6 @@ function renderNav(activeKey) {
                     <span class="nav-link__label">
                         ${esc(route.label)}
                     </span>
-
-                    ${route.todo
-                        ? `
-                            <span class="nav-link__status"
-                                  title="Đang phát triển">
-                            </span>
-                            <span class="sr-only">
-                                (Đang phát triển)
-                            </span>
-                        `
-                        : ""
-                    }
-
                 </a>
             `;
         })

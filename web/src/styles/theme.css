@@ -1,0 +1,53 @@
+/* Loaded after base.css. Theme-specific overrides. */
+:root {
+  --on-primary: var(--text-inverse);
+  --on-danger: #fff;
+  --hero-negative: #ffd1c8;
+  --accent-tertiary: var(--secondary);
+}
+.workspace__signature { margin-left: auto; }
+.theme-trigger { flex-shrink: 0; white-space: nowrap; }
+.theme-dot {
+  width: 17px; height: 17px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 50%, var(--secondary) 50%);
+}
+.theme-dialog {
+  width: min(440px, calc(100% - 28px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 24px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+.theme-dialog[open] { display: grid; gap: 18px; }
+.theme-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.theme-dialog h2 { margin-top: 4px; }
+.theme-dialog output { float: right; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.theme-dialog input[type="range"] { width: 100%; accent-color: var(--primary); min-height: 44px; margin: 0; }
+.theme-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.theme-preview { display: grid; grid-template-columns: repeat(4, 1fr); height: 46px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-default); }
+.theme-preview span:nth-child(1) { background: var(--bg-accent); }
+.theme-preview span:nth-child(2) { background: var(--primary); }
+.theme-preview span:nth-child(3) { background: var(--secondary); }
+.theme-preview span:nth-child(4) { background: var(--accent-tertiary); }
+.ui-btn--outline, .form-control { border-color: var(--border-strong); }
+.ui-btn--danger:not(:disabled):hover { color: var(--on-danger); }
+.ui-btn--primary { color: var(--on-primary); }
+#app[data-page="finance"] .grid > .card:first-child,
+#app[data-page="finance"] .grid > .card:first-child .label,
+#app[data-page="finance"] .grid > .card:first-child .value,
+#app[data-page="finance"] .grid > .card:first-child .muted { color: var(--on-primary); }
+#app[data-page="finance"] .grid > .card:first-child .value.bad { color: var(--hero-negative); }
+#app[data-page="finance"] .grid > .card:first-child::after {
+  border-color: color-mix(in srgb, var(--on-primary) 13%, transparent);
+  box-shadow: 0 0 0 35px color-mix(in srgb, var(--on-primary) 4%, transparent),
+              0 0 0 70px color-mix(in srgb, var(--on-primary) 3%, transparent);
+}
+@media (max-width: 720px) {
+  .theme-trigger { font-size: 12px; min-height: 44px; }
+  .workspace__header { gap: 8px; }
+  .breadcrumb { min-width: 0; flex-wrap: wrap; gap: 4px; }
+}

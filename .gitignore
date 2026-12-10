@@ -7,6 +7,7 @@ dist/
 .dev.vars
 *.log
 .DS_Store
+.local/
 
 # output của script trong trace/ có thể chứa dữ liệu cá nhân
 trace/**/out/

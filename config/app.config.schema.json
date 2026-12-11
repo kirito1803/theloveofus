@@ -82,7 +82,8 @@
         "currency": { "type": "string", "enum": ["VND"], "description": "Tiền lưu bằng số nguyên VND" },
         "month_start_day": { "type": "integer", "minimum": 1, "maximum": 28, "description": "Ngày bắt đầu tháng tài chính" },
         "upcoming_bill_window_days": { "type": "integer", "minimum": 1, "maximum": 120 },
-        "stats_default_range_months": { "type": "integer", "minimum": 1, "maximum": 24 }
+        "stats_default_range_months": { "type": "integer", "minimum": 1, "maximum": 24 },
+        "r05": { "type": "object", "additionalProperties": false, "required": ["api_port","web_port","max_request_bytes","max_state_bytes"], "properties": { "api_port": {"type":"integer","minimum":1024,"maximum":65535}, "web_port": {"type":"integer","minimum":1024,"maximum":65535}, "max_request_bytes": {"type":"integer","minimum":1024,"maximum":65536}, "max_state_bytes": {"type":"integer","minimum":10000,"maximum":450000} } }
       }
     },
     "calendar": {

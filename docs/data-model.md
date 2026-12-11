@@ -76,3 +76,28 @@ Cloud live mặc định trong browser; localhost ?finance=mock giữ mock; ?bac
 ## Finance R04 rehearsal
 
 Sandbox Firestore riêng, chỉ localhost Emulator; R03.1 Cloud giữ nguyên. Tách phần sở hữu tiền, kỳ quỹ, góp/ứng/hoàn, nợ và thống kê. Chi tiết và migration gate: `docs/features/finance-r04.md`. Chưa bật production.
+
+
+## Finance R05 — Cloud pilot (2026-12-11)
+
+R04 model qua API Node localhost tin cậy, Firebase Admin SDK; không mở quyền client R05. Namespace finance_r05_private/{uid}, finance_r05_shared/main, finance_r05_commands/{uid}/entries/{id}. Xác thực token, đúng cặp UID, active membership, custodian cố định, transaction + idempotency receipt. Không seed/migrate R03.1; snapshot đầu kỳ tự đối soát, R05 không dùng song song R03.1. Giới hạn kích thước state và chưa archive. Xem docs/features/finance-r05.md. Chưa kiểm thử Cloud/Emulator tích hợp ở máy tác giả patch.
+
+
+## Finance R05 canonical — 2026-12-11
+
+Finance chỉ dùng R05 ledger gateway.
+
+- Cloud mặc định.
+- ?backend=emulator để thử nghiệm.
+- Không fallback mock hoặc R01–R04.
+- API vẫn cần chạy trên localhost.
+- UI tại web/src/pages/finance.js.
+- Core model tại web/src/lib/finance-ledger.js.
+- Revision cũ được sao lưu source trước khi bỏ khỏi runtime.
+- Không xóa hay migrate collection Cloud cũ.
+- Không sửa Firestore Rules.
+- Kỳ và tab đang xem lưu trong sessionStorage.
+- Không lưu số dư trong sessionStorage.
+- Chưa archive CSV/Drive.
+- Chưa hỗ trợ truy cập từ xa.
+

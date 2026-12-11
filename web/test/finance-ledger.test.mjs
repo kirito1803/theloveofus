@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {transition,emptyPrivate,emptyShared,personalTotals,sharedTotals,available} from '../src/lib/finance-r04-model.js';
+import {transition,emptyPrivate,emptyShared,personalTotals,sharedTotals,available} from '../src/lib/finance-ledger.js';
 const day='2026-12-11',period='2026-12',fund='food';
 function fixture(){let p={A:emptyPrivate('A'),B:emptyPrivate('B')},s=emptyShared(),seq=0;const go=(uid,type,x={})=>{const id=x.id??`e${++seq}`,r=transition(p[uid],s,uid,{date:day,type,...x,id});p[uid]=r.privateState;s=r.sharedState;return id;};go('A','join');go('B','join');go('A','account',{id:'a',name:'VIB',kind:'bank',amount:4715000});go('B','account',{id:'b',name:'Bank',kind:'bank',amount:5000000});go('B','custody',{account:'b'});go('A','plan',{period,fund,amount:3000000});return {go,p:()=>p,s:()=>s};}
 function funded(){const f=fixture();const id=f.go('A','contribute',{period,fund,amount:1500000,account:'a'});f.go('B','receive_contribution',{claim:id});f.go('B','contribute',{period,fund,amount:1500000,account:'b'});return f;}

@@ -17,3 +17,19 @@ service-account*.json
 
 # web/config/ được sinh bởi scripts/sync-config.mjs từ config/
 web/config/
+
+# Local finance artifacts
+.local/
+finance-source-review.txt
+*.bak
+*.diag-backup
+*.log
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+service-account*.json
+**/service-account*.json
+**/.wrangler/
+

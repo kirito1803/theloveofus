@@ -149,6 +149,11 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // R05 pilot: only verified Admin gateway may access these collections.
+    match /finance_private/{uid} { allow read, write: if false; }
+    match /finance_shared/{id} { allow read, write: if false; }
+    match /finance_commands/{uid}/entries/{id} { allow read, write: if false; }
+    match /finance_migrations/{id} { allow read, write: if false; }
     match /{document=**} { allow read, write: if false; }
   }
 }

@@ -37,3 +37,19 @@
 .fin-filters button:focus-visible {outline:2px solid var(--primary)}
 @media(max-width:820px) {.fin-top,.fin-grid {grid-template-columns:1fr}}
 @media(max-width:420px) {.fin-panel,.fin-hero {padding:14px}.fin-row {flex-wrap:wrap}.fin-row strong {flex-shrink:1}}
+
+/* Finance R02 — additive styles; all colors from existing theme tokens. */
+.r02-switch,.r02-row-end {display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.r02-person {display:flex;align-items:center;gap:8px;font-size:var(--font-sm);color:var(--text-secondary)}
+.r02-page select,.r02-page input {min-width:0;max-width:100%;box-sizing:border-box;background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:10px;font:inherit;min-height:42px}
+.r02-btn {background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:9px 13px;font:inherit;font-size:var(--font-sm);min-height:40px;cursor:pointer}
+.r02-btn.r02-primary {background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:600}
+.r02-page :is(button,input,select):focus-visible {outline:2px solid var(--primary);outline-offset:2px}
+.r02-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.r02-fields label {display:grid;gap:6px;color:var(--text-secondary);font-size:var(--font-sm)}
+.r02-wide {grid-column:1/-1}.r02-error {color:var(--finance-expense);font-size:var(--font-sm)}
+.r02-notice {font-size:var(--font-sm);color:var(--text-secondary)}.r02-notice:empty,.r02-page [data-r02-editor]:empty {display:none}
+@media(max-width:520px){.r02-fields{grid-template-columns:1fr}.r02-switch{align-items:flex-start}.r02-row-end{justify-content:flex-start}}
+
+/* Finance Live Pilot — dynamic theme tokens only. */
+.live-page .live-btn{background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-default);border-radius:var(--radius-md);padding:9px 12px;min-height:40px;font:inherit;cursor:pointer}.live-page .live-primary{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}.live-end{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.live-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.live-fields label{display:grid;gap:6px;color:var(--text-secondary);font-size:var(--font-sm)}.live-fields input,.live-fields select{width:100%;min-width:0;box-sizing:border-box;padding:10px;background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-default);border-radius:var(--radius-md);font:inherit}.live-status:empty{display:none}.live-page [data-error]{color:var(--finance-expense)}@media(max-width:520px){.live-fields{grid-template-columns:1fr}}

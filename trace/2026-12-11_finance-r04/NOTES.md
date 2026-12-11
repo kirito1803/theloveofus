@@ -1,0 +1,2 @@
+# Finance R04 rehearsal
+Ngày: 2026-12-11. Input: R03.1 source patch, nghiệp vụ hai người. Output: sandbox Firestore + pure ledger + UI + unit tests. Tác dụng phụ apply: source và local rules; không ghi DB, không deploy, không đổi Cloud. Test `node --test web/test/finance-r04.test.mjs`. Chưa chạy integration Emulator/browser trên máy người dùng. Không dùng dữ liệu thật. Xem docs/features/finance-r04.md.

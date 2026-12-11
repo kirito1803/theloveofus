@@ -3,10 +3,19 @@ import { esc } from "../lib/html.js";
 import { formatVND } from "../lib/money.js";
 import { todayISO, monthOf } from "../lib/date.js";
 import { spendable } from "../lib/finance-calc.js";
+import { renderFinanceLive } from "./finance-live.js";
+import { renderFinanceR02 } from "./finance-r02.js";
 
 const row = (left, right, sub = "") => `<div class="fin-row"><div>${left}${sub ? `<small>${sub}</small>` : ""}</div><strong>${right}</strong></div>`;
 const empty = message => `<p class="fin-empty">${esc(message)}</p>`;
 export async function render({ el, config, data }) {
+  // Finance Live Pilot R03
+  if (data.mode === "r04") {
+    const { renderFinanceR04 } = await import("./finance-r04.js");
+    return renderFinanceR04({el, config, data});
+  }
+  if (data.mode === "live") return renderFinanceLive({el, config, data});
+  if (data.mode === "mock" && typeof data.getFinancePreview === "function") return renderFinanceR02({el, config, data});
   const today = todayISO(config.userDefaults.timezone);
   const month = monthOf(today);
   const windowDays = config.app.finance.upcoming_bill_window_days;

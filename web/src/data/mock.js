@@ -2,6 +2,7 @@
 import { assertVND } from "../lib/money.js";
 import { summarize } from "../lib/finance-calc.js";
 import { todayISO } from "../lib/date.js";
+import { createFinancePreview } from "./finance-preview-r02.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -32,7 +33,9 @@ export function createMockDataSource(now, dateISO = now ? `${now.getFullYear()}-
   ];
 
   const clone = (x) => structuredClone(x);
+  let preview;
   return {
+    getFinancePreview() { return preview ??= createFinancePreview({accounts, funds, bills, transactions}); },
     mode: "mock",
     async listAccounts() { return clone(accounts); },
     async listFunds() { return clone(funds); },

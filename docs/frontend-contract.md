@@ -14,7 +14,7 @@ Chỉ chốt những thứ đắt khi đổi (cách trang truy cập dữ liệu
 
 1. **Hash routing** (`#/finance`): chạy mọi host, không cần cấu hình fallback.
 2. **Đường dẫn tương đối** cho asset và file cấu hình (an toàn khi site ở đường dẫn con như `/theloveofus/`).
-3. **Một điểm đọc cấu hình:** `web/src/lib/config.js`. Tham số lấy từ `config/` (qua `npm run sync-config`), không hard-code. Endpoint và Firebase config lấy từ `web/env.js` (công khai, không phải secret).
+3. **Một điểm đọc cấu hình:** `web/src/lib/config.js`. Tham số lấy từ `config/` (qua `npm run sync-config`), không hard-code. Endpoint lấy từ `web/env.js`; Firebase web config ở `web/src/lib/firebase-config.js` (công khai, bảo vệ bằng referrer + rules, xem ADR 0006).
 4. **Đầu ra là file tĩnh.** Không SSR, không `_redirects`, không Functions của host.
 5. **Trang chỉ gọi lớp dữ liệu** (`data.listAccounts()`...), không import Firebase hay gọi `fetch` trực tiếp. Hợp đồng ở `web/src/data/contract.js`; hai bản cài đặt `mock.js` và `firestore.js`.
 6. **Đăng nhập email/mật khẩu** (hoặc popup), tránh `signInWithRedirect`.
@@ -34,7 +34,9 @@ web/
 │  ├─ pages/            mỗi trang export render({el, params, route, config, data})
 │  ├─ data/             contract.js, index.js, mock.js, firestore.js (chưa làm)
 │  ├─ lib/              config, html, money, date, finance-calc (hàm thuần)
-│  └─ styles/base.css   biến màu, sáng/tối tự động, an toàn vùng tai thỏ
+│  ├─ auth-entry.js    cổng đăng nhập, kiểm tra members, rồi import main.js
+│  ├─ components/       theme-picker
+│  └─ styles/           design-tokens, foundation, components, base, theme, auth
 └─ test/                kiểm thử logic và hợp đồng (npm test)
 ```
 
@@ -42,7 +44,7 @@ web/
 
 ```
 npm run dev     # sync config + serve web/ tại http://localhost:5173
-npm test        # 13 kiểm thử: tính toán Finance, hợp đồng dữ liệu, trang render được
+npm test        # kiểm thử: Finance, hợp đồng dữ liệu, theme engine
 ```
 
 Không có Node: `Copy-Item config web\config -Recurse -Force` rồi `python -m http.server 5173 -d web`.
@@ -63,7 +65,7 @@ Deploy thử: bật Settings > Pages > Source = **GitHub Actions** trong repo, r
 
 ## Cố ý chưa làm
 
-Đăng nhập, form nhập giao dịch, biểu đồ, Firestore thật, PWA/service worker, bot và Worker, archive dữ liệu cũ, lọc theo `settings/{uid}`.
+Form nhập giao dịch, biểu đồ, Firestore thật, PWA/service worker, bot và Worker, archive dữ liệu cũ, lọc theo `settings/{uid}`.
 
 ## Bước tiếp theo (gợi ý)
 

@@ -5,7 +5,7 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong. Cập nhật cu�
 ## Phase 0: Nền
 - [ ] Tạo repo, chốt host web
 - [ ] Project Firebase, bật Auth (whitelist 2 người) và Firestore
-- [ ] `firebase/firestore.rules` với UID thật, kiểm thử bằng emulator
+- [~] `firebase/firestore.rules` (mô hình members, đã viết; chờ chạy `npm run test:rules` và deploy)
 - [ ] Worker khung: CORS, kiểm tra token, đọc config
 - [ ] Bucket R2
 - [ ] Telegram bot nhận tin và kiểm tra whitelist

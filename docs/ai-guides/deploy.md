@@ -11,7 +11,8 @@
 - Đặt lại webhook Telegram nếu đổi URL (kèm secret token).
 
 ## Firestore
-- Thay UID thật vào rules, kiểm thử emulator, rồi deploy rules và indexes.
+- Chạy `npm run test:rules`, deploy rules và indexes, tạo `members/{uid}` (`active: true`) cho hai tài khoản.
+- Google Cloud Console: giới hạn API key theo HTTP referrer của domain deploy; tắt đăng ký tự do trong Firebase Auth.
 
 ## R2
 - Tạo bucket; đặt lifecycle rule cho prefix `tmp/receipts/` làm lưới an toàn (theo `config.receipt.buffer.safety_net_ttl_days`).

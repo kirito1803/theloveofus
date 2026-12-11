@@ -1,21 +1,11 @@
-import { DEFAULT_THEME, normalizeTheme, generatePalette } from '../lib/theme-engine.js';
-
-const STORAGE_KEY = 'theloveofus.theme.v1';
+import { DEFAULT_THEME, normalizeTheme } from '../lib/theme-engine.js';
+import { loadTheme, saveTheme, applyTheme } from '../lib/theme-apply.js';
 
 export function initTheme() {
-  const root = document.documentElement;
   const system = window.matchMedia('(prefers-color-scheme: dark)');
-  let settings = { ...DEFAULT_THEME };
-  try { settings = normalizeTheme(JSON.parse(localStorage.getItem(STORAGE_KEY))); }
-  catch { /* storage unavailable or invalid; use defaults */ }
+  let settings = loadTheme();
 
-  function apply() {
-    const { mode, tokens } = generatePalette(settings, system.matches);
-    for (const [key, value] of Object.entries(tokens)) root.style.setProperty(key, value);
-    root.style.colorScheme = mode;
-    root.dataset.theme = mode;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tokens['--bg-app']);
-  }
+  const apply = () => applyTheme(settings, system.matches);
   apply();
   system.addEventListener('change', () => { if (settings.mode === 'system') apply(); });
 
@@ -84,10 +74,9 @@ export function initTheme() {
   function update(next) {
     settings = normalizeTheme(next);
     apply(); sync();
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-      get('theme-status').textContent = 'Đã lưu trên trình duyệt này.';
-    } catch { get('theme-status').textContent = 'Không lưu được; theme chỉ áp dụng cho phiên này.'; }
+    get('theme-status').textContent = saveTheme(settings)
+      ? 'Đã lưu trên trình duyệt này.'
+      : 'Không lưu được; theme chỉ áp dụng cho phiên này.';
   }
   const read = () => update({ hue: Number(hue.value), chroma: Number(chroma.value), harmony: harmony.value, mode: mode.value });
   hue.addEventListener('input', read);

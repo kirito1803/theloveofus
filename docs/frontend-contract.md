@@ -72,3 +72,7 @@ Deploy thử: bật Settings > Pages > Source = **GitHub Actions** trong repo, r
 3. Viết `data/firestore.js` + đăng nhập + `firestore.rules` (kiểm thử emulator).
 4. Khung Worker + bot nhập text (`cafe 45k`), rồi ảnh hóa đơn.
 5. Chốt host cuối, thêm nhóm `archive` vào config (đóng gói dữ liệu cũ).
+
+## Cập nhật Finance R01 (10/12/2026)
+
+Auth Cloud và Emulator đã có. URL localhost với ?backend=emulator dùng Firestore adapter chỉ đọc, dữ liệu seed qua npm run seed -- --apply. Cloud vẫn dùng mock trong bộ nhớ; không tự fallback. Hai provider giữ đủ sáu method; addTransaction của Emulator cố ý từ chối mọi ghi. UI hiển thị nguồn dữ liệu và nhãn dữ liệu mẫu. SDK Firebase được tái sử dụng từ firebase-client.js. Chưa mở Finance production, chưa có realtime listener, form CRUD hoặc rules test tích hợp.

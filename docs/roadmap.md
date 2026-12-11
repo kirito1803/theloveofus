@@ -10,10 +10,11 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong. Cập nhật cu�
 - [ ] Bucket R2
 - [ ] Telegram bot nhận tin và kiểm tra whitelist
 - [x] Khung web: hash routing, đọc `config`, lớp dữ liệu mock/firestore (xem `frontend-contract.md`)
-- [ ] Khung web: đăng nhập (Firebase Auth email/mật khẩu)
+- [x] Khung web: đăng nhập (Firebase Auth email/mật khẩu), Cloud và Emulator (người dùng xác nhận)
 
 ## Phase 1: Finance
-- [~] Lát cắt visual với dữ liệu mock (trang đọc được, chưa có form nhập)
+- [~] Finance R01: dashboard read-only, mock + seed Emulator, adapter đọc; chờ kiểm thử local
+- [ ] Finance rules integration tests và owner/scope/visibility trước khi mở ghi thật
 - [ ] Accounts, funds, bills (nhập tay)
 - [ ] Chia quỹ và chỉ số "tiền thực sự tiêu được"
 - [ ] Giao dịch nhập tay, `monthly_summaries`

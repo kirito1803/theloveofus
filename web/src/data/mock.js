@@ -1,14 +1,13 @@
 // Dữ liệu GIẢ để làm visual. Không chứa thông tin thật. Mọi thay đổi chỉ nằm trong bộ nhớ.
 import { assertVND } from "../lib/money.js";
 import { summarize } from "../lib/finance-calc.js";
+import { todayISO } from "../lib/date.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-export function createMockDataSource(now = new Date()) {
-  const y = now.getFullYear();
-  const m = now.getMonth() + 1;
-  const month = `${y}-${pad(m)}`;
-  const ymd = (d) => `${month}-${pad(d)}`;
+export function createMockDataSource(now, dateISO = now ? `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}` : todayISO()) {
+  const month = dateISO.slice(0, 7);
+  const ymd = (d) => `${month}-${pad(Math.min(d, Number(dateISO.slice(8))))}`;
 
   const accounts = [
     { id: "a1", name: "Ví tiền mặt", balance: 1_500_000, kind: "cash" },
@@ -34,6 +33,7 @@ export function createMockDataSource(now = new Date()) {
 
   const clone = (x) => structuredClone(x);
   return {
+    mode: "mock",
     async listAccounts() { return clone(accounts); },
     async listFunds() { return clone(funds); },
     async listBills() { return clone(bills); },

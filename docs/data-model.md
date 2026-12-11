@@ -50,3 +50,9 @@ Setting riêng từng người, mặc định ở `config/user.defaults.json`: `
 - `events`: `date` (asc).
 - `messages`: `created_at` (desc).
 - `pet_events`: `to` + `seen_at`.
+
+## Finance R01 — preview Emulator (10/12/2026)
+
+Dùng các collection Finance hiện có. Chỉ trên project demo-theloveofus, các document seed có ID tiền tố demo- và field boolean demo: true. Accounts, funds, bills dùng ID ổn định; transactions có ID demo-YYYY-MM-tN; monthly_summaries dùng ID demo-YYYY-MM và field month. paid_by = u1/u2 là nhãn giả, không phải UID thật. Date của giao dịch mẫu là YYYY-MM-DD để tương thích contract hiện tại. Số dư mẫu là snapshot, không suy ra từ lịch sử thu chi mẫu.
+
+Rules local chỉ cho member active đọc document demo; query list bắt buộc where demo == true. Mọi client write vẫn bị khóa. Production rules chỉ cho đọc membership của chính mình, chưa mở Finance. Không dùng schema demo cho dữ liệu thật; owner/scope/visibility và tổng hợp riêng/chung sẽ được thiết kế, kiểm thử trước khi bật ghi.

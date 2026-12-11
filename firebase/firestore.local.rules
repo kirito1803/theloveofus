@@ -1,43 +1,32 @@
-
 rules_version = '2';
-
 service cloud.firestore {
-    match /databases/{database}/documents {
-
-        function signedIn() {
-            return request.auth != null;
-        }
-
-        function isSelf(uid) {
-            return signedIn()
-                && request.auth.uid == uid;
-        }
-
-        function isMember() {
-            return signedIn()
-                && exists(
-                    /databases/$(database)/documents/members/$(request.auth.uid)
-                )
-                && get(
-                    /databases/$(database)/documents/members/$(request.auth.uid)
-                ).data.active == true;
-        }
-
-        // Membership is managed by the administrator.
-        match /members/{uid} {
-
-            allow get: if isSelf(uid)
-                && resource.data.active == true;
-
-            allow list: if false;
-
-            allow create, update, delete: if false;
-        }
-
-        // All other collections remain locked
-        // until their schemas and rules are implemented.
-        match /{document=**} {
-            allow read, write: if false;
-        }
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    match /members/{uid} {
+      allow get: if isSelf(uid) && resource.data.active == true;
+      allow list, create, update, delete: if false;
     }
+    function isMember() {
+      return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.active == true;
+    }
+    // Only synthetic demo documents are readable; all client writes denied.
+    match /accounts/{id} {
+      allow get, list: if isMember() && resource.data.demo == true;
+    }
+    match /funds/{id} {
+      allow get, list: if isMember() && resource.data.demo == true;
+    }
+    match /bills/{id} {
+      allow get, list: if isMember() && resource.data.demo == true;
+    }
+    match /transactions/{id} {
+      allow get, list: if isMember() && resource.data.demo == true;
+    }
+    match /monthly_summaries/{id} {
+      allow get, list: if isMember() && resource.data.demo == true;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
 }

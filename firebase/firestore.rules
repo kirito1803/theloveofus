@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    match /members/{uid} {
+      allow get: if isSelf(uid) && resource.data.active == true;
+      allow list, create, update, delete: if false;
+    }
+    // Production Finance stays locked until its ownership rules are implemented.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

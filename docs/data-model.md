@@ -10,6 +10,9 @@ Quy ước chung:
 
 ## Collections
 
+### `members/{uid}`
+`active` (boolean). Quyết định quyền truy cập (ADR 0006). Chỉ quản trị viên tạo bằng console/Admin SDK; client chỉ đọc document của chính mình.
+
 ### `couple/main`
 `start_date` (YYYY-MM-DD), `members` (mảng 2 uid), `names` (map uid → tên hiển thị).
 
@@ -49,7 +52,7 @@ Setting riêng từng người, mặc định ở `config/user.defaults.json`: `
 - `transactions`: `month` + `date` (desc); `month` + `category`.
 - `events`: `date` (asc).
 - `messages`: `created_at` (desc).
-- `pet_events`: `to` + `seen_at`.
+- `pet_events`: `to` + `created_at` (desc); lọc `seen_at` ở client (khớp `firestore.indexes.json`).
 
 ## Finance R01 — preview Emulator (10/12/2026)
 

@@ -2,7 +2,7 @@
 
 Website riêng cho một cặp đôi: nhật ký, lịch, tài chính, chat, thú cưng, bản đồ khoảng cách, đếm ngày và checklist. Có tích hợp AI và Telegram bot để nhập liệu nhanh.
 
-> Trạng thái: **giai đoạn khởi động** (chỉ có tài liệu và cấu hình). Xem [docs/roadmap.md](docs/roadmap.md).
+> Trạng thái: **Phase 0/1** (khung web, đăng nhập, theme, Finance chạy bằng dữ liệu giả). Xem [docs/roadmap.md](docs/roadmap.md).
 
 ## Kiến trúc thu gọn
 
@@ -45,7 +45,7 @@ trace/     nhật ký các script AI/người chạy để thao tác artifact
 ## Chạy thử (sẽ bổ sung khi có code)
 
 1. Sao chép `.env.example` thành `.env` (local) và điền giá trị thật. **Không commit `.env`.**
-2. Tạo project Firebase (Spark), bật Auth, Firestore, rồi deploy `firebase/firestore.rules` sau khi thay UID thật.
+2. Tạo project Firebase (Spark), bật Auth, Firestore, rồi deploy `firebase/firestore.rules`, tạo hai tài khoản và document `members/{uid}` với `active: true` (ADR 0006).
 3. Tạo Worker, đặt secrets qua `wrangler secret put` (xem `.env.example` để biết tên).
 4. Tạo bucket R2.
 5. Tạo Telegram bot qua BotFather, đặt webhook trỏ về Worker.
@@ -55,6 +55,7 @@ trace/     nhật ký các script AI/người chạy để thao tác artifact
 ```
 npm run dev          # đồng bộ config rồi serve web/ ở http://localhost:5173 (cần Node)
 npm test             # kiểm thử logic và hợp đồng dữ liệu
+npm run test:rules   # kiểm thử Firestore rules (cần emulator)
 ```
 
 Không có Node: chạy `Copy-Item config web\config -Recurse -Force` (PowerShell) rồi `python -m http.server 5173 -d web`.

@@ -56,8 +56,8 @@ Cron của Worker hằng tháng xuất giao dịch, quỹ, hóa đơn ra CSV/JSO
 
 ## Bảo mật
 
-- Security rules chỉ cho đúng 2 UID đọc/ghi (xem `firebase/firestore.rules`).
-- Worker kiểm tra Firebase ID token (hoặc Telegram user ID trong whitelist) trước khi làm bất cứ việc gì. CORS chỉ cho `WEB_ORIGIN`.
+- Security rules chỉ cho tài khoản có `members/{uid}.active == true` (ADR 0006, xem `firebase/firestore.rules`).
+- Worker kiểm tra Firebase ID token cùng `members/{uid}` (hoặc Telegram user ID trong whitelist) trước khi làm bất cứ việc gì. CORS chỉ cho `WEB_ORIGIN`.
 - Secret chỉ nằm ở Worker.
 - HTML invitation do AI sinh render trong iframe `sandbox` không có `allow-scripts`.
 - Map chỉ lưu khoảng cách và tọa độ đã làm tròn.

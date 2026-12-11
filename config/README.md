@@ -45,3 +45,5 @@ Tên hiển thị, múi giờ, ngôn ngữ, Telegram chat ID, theme, bật/tắt
 
 ## Quy trình thêm tham số
 Xem `docs/ai-guides/add-config-param.md`.
+
+- `finance.r05`: cổng API/web (TCP), giới hạn request và state JSON (byte); riêng pilot localhost, không chứa UID hoặc secret.

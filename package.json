@@ -6,6 +6,12 @@
     "sync-config": "node scripts/sync-config.mjs",
     "dev": "node scripts/sync-config.mjs && npx --yes serve web -l 5173",
     "test": "node --test",
-    "emu": "firebase emulators:start --config firebase/firebase.local.json --project demo-theloveofus --only auth,firestore --import=.local/emulator-data --export-on-exit=.local/emulator-data"
+    "emu": "firebase emulators:start --config firebase/firebase.local.json --project demo-theloveofus --only auth,firestore --import=.local/emulator-data --export-on-exit=.local/emulator-data",
+    "finance:r05": "node scripts/finance-r05-server.mjs",
+    "finance:migrate": "node scripts/migrate-finance-r05.mjs",
+    "finance:server": "node scripts/finance-r05-server.mjs"
+  },
+  "devDependencies": {
+    "firebase-admin": "^13.0.0"
   }
 }
